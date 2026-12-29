@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# インストーラーに同梱するライセンス表示（scripts/third-party-notices.mjs で作る）
+THIRD-PARTY-NOTICES.txt
+
+# Playwright（画面の動作確認）の結果
+test-results
+playwright-report
+
+# AI エージェント用のスキルの記録（スキル本体の .claude と .agents は、それぞれの中の .gitignore で除いている）
+skills-lock.json

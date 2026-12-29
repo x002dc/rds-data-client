@@ -1,0 +1,94 @@
+/* SQL の一覧のダイアログ（履歴・お気に入り）で共通のスタイル。`<style scoped src>` で読み込む。 */
+.list-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+.list-dialog:not([open]) {
+  display: none;
+}
+.search {
+  position: relative;
+  display: flex;
+  margin-top: 12px;
+}
+.search input {
+  flex: 1;
+  padding-left: 1.75rem;
+}
+.search-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.list {
+  flex: 1;
+  min-height: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.list li {
+  display: flex;
+  align-items: flex-start;
+}
+.list li + li {
+  border-top: 1px solid var(--border);
+}
+.item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 10px;
+  text-align: left;
+}
+/* 背景は行全体（右端のボタンの列も含めて）に付ける */
+.list li:has(> .item:hover:not(:disabled)),
+.list li:has(> .item:focus-visible),
+.list li:has(> .item.selected) {
+  background: var(--muted);
+}
+.item:focus-visible {
+  outline: none;
+}
+/* 行の右端のボタン（お気に入りに登録・名前の変更・削除） */
+.row-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 4px 6px;
+}
+.save-failed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--destructive);
+}
+/* 長い SQL は 4 行まで見せる（全文はエディタに入れて見る） */
+.sql {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+.note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}

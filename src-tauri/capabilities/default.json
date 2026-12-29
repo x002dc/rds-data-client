@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window. The screen only calls the app's own commands (registered commands are allowed by default), so no core or plugin permissions are granted.",
+  "windows": [
+    "main"
+  ],
+  "permissions": []
+}
